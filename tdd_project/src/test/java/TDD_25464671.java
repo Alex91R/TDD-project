@@ -140,4 +140,31 @@ public class TDD_25464671 {
           Assertions.assertEquals(-2,resNegative);
           Assertions.assertEquals(80, balanceNegative);
       }
-}
+      
+    /**
+     * Test 7:
+     * TR-OverdraftProtection-1
+     * Reject withdrawal when an amount is greater then the balance
+     * Return -3
+     * Balance does not change
+     * 
+     * TR-OverdraftProtection-3 
+     * Allow to withdraw an amount equal to balance
+     * Return amount
+     * Balance becomes 0
+     */
+    @Test
+    void onWithdrawalAmountExidsBalanceRejectAndReturnMinusThreeButEqualAmountAloow(){
+        bank.createAccount("123",100);
+        double resReject = bank.withdraw("123", 200);
+        double balance = bank.getBalance("123");
+        Assertions.assertEquals(-3, resReject);
+        Assertions.assertEquals(100, balance);
+        
+        bank.createAccount("1234", 100);
+        double resOk = bank.withdraw("1234", 100);
+        double balanceOk = bank.getBalance("1234");
+        Assertions.assertEquals(100, resOk);
+        Assertions.assertEquals(0, balanceOk);
+    }
+} 
