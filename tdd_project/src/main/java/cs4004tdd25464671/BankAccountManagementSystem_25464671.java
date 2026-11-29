@@ -10,7 +10,14 @@ public class BankAccountManagementSystem_25464671 {
     }
     
     public boolean createAccount(String accountId, double balance){
-        
+        if(accountId == null || accounts.get(accountId) != null){
+            return false;
+        }
+        if (balance <= 0){
+            return false;
+        }
+        accounts.put(accountId, balance);
+        return true;
     }
     
     public double deposit(String accountId, double amount){
