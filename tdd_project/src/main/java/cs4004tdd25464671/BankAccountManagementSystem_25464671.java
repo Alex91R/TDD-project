@@ -50,6 +50,10 @@ public class BankAccountManagementSystem_25464671 {
         }
         
         double balance = accounts.get(accountId);
+        if (amount > balance){
+            return -3;
+        }
+        
         balance -= amount;
         accounts.put(accountId, balance);
         

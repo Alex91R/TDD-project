@@ -154,7 +154,7 @@ public class TDD_25464671 {
      * Balance becomes 0
      */
     @Test
-    void onWithdrawalAmountExidsBalanceRejectAndReturnMinusThreeButEqualAmountAloow(){
+    void onWithdrawalAmountExceedsBalanceRejectAndReturnMinusThreeButEqualAmountAloow(){
         bank.createAccount("123",100);
         double resReject = bank.withdraw("123", 200);
         double balance = bank.getBalance("123");
