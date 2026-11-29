@@ -60,4 +60,44 @@ public class TDD_25464671 {
           Assertions.assertFalse(bank.createAccount("111", 100));
           Assertions.assertEquals(50, bank.getBalance("111"));
       }
+      
+      /**
+      * Test 5:
+      * TR-Deposit-1
+      * deposit() method should add to account amount specified
+      * Returns amount
+      * Balance is increased
+      * 
+      * TR-Deposit-2
+      * Non-existing account returns -1
+      * 
+      * TR-Deposit-3
+      * Zero amount returns 0
+      * Balance does not change
+      * 
+      * TR-Deposit-4
+      * Negative amount returns -2
+      * Balance does not change
+      */
+      @Test
+      void onDepositOkReturnsAmountNonExistingAccountReturnsMinusOneZeroAmmountReturnsZeroNegativeAmountReturnsMinusTwo(){
+          bank.createAccount("123", 100);
+          double res = bank.deposit("123", 20);
+          double balance = bank.getBalance("123");
+          Assertions.assertEquals(20, res);
+          Assertions.assertEquals(120, balance);
+          
+          double resNonExist = bank.deposit("333", 50);
+          Assertions.assertEquals(-1, resNonExist);
+          
+          double resZero = bank.deposit("123",0);
+          double balanceZero = bank.getBalance("123");
+          Assertions.assertEquals(0, resZero);
+          Assertions.assertEquals(120, balanceZero);
+          
+          double resNegative = bank.deposit("123",-10);
+          double balanceNegative = bank.getBalance("123");
+          Assertions.assertEquals(-2,resNegative);
+          Assertions.assertEquals(120, balanceNegative);
+      }
 }

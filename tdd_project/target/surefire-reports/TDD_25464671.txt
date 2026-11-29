@@ -1,4 +1,15 @@
 -------------------------------------------------------------------------------
 Test set: TDD_25464671
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in TDD_25464671
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.093 s <<< FAILURE! -- in TDD_25464671
+TDD_25464671.onDepositOkReturnsAmountNonExistingAccountReturnsMinusOneZeroAmmountReturnsZeroNegativeAmountReturnsMinusTwo -- Time elapsed: 0.052 s <<< ERROR!
+java.lang.Error: 
+Unresolved compilation problem: 
+	This method must return a result of type double
+
+	at cs4004tdd25464671.BankAccountManagementSystem_25464671.deposit(BankAccountManagementSystem_25464671.java:23)
+	at TDD_25464671.onDepositOkReturnsAmountNonExistingAccountReturnsMinusOneZeroAmmountReturnsZeroNegativeAmountReturnsMinusTwo(TDD_25464671.java:85)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
