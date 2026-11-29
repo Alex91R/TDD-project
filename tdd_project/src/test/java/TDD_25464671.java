@@ -58,6 +58,6 @@ public class TDD_25464671 {
       void onAccountCreationWithDuplicateIdReturnsFalseAndBalandDoesNotChange(){
           bank.createAccount("111",50);
           Assertions.assertFalse(bank.createAccount("111", 100));
-          Assertions.assertEquals(100, bank.getBalance("111"));
+          Assertions.assertEquals(50, bank.getBalance("111"));
       }
 }
