@@ -13,7 +13,9 @@ public class TDD_25464671 {
         bank = new BankAccountManagementSystem_25464671();
     }
     
-    /* TR-Constructor-1 To create an account, we need to initialise the system  */
+    /* TR-Constructor-1 To create an account, we need to initialise the system  
+     * TR-AccountCreation-1 Spec 1.1 - Method successfully creates an account 
+    */
     @Test 
     void BankAccountManagmentSystem_25464671ConstructorTest(){
         BankAccountManagementSystem_25464671 myBank = new BankAccountManagementSystem_25464671();
