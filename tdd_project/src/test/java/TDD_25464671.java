@@ -14,6 +14,7 @@ public class TDD_25464671 {
     }
     
     /** 
+     * Test 1:
      * TR-Constructor-1 and TR-BalanceInquiry-2
     */
     @Test 
@@ -23,6 +24,7 @@ public class TDD_25464671 {
     }
     
     /**
+     * Test 2:
      * TR-AccountCreation-1 (with TR-BalanceInquiry-1)
      */
     @Test 
@@ -30,4 +32,19 @@ public class TDD_25464671 {
         Assertions.assertTrue(bank.createAccount("87654321", 100));
         Assertions.assertEquals(100, bank.getBalance("87654321"));
     }
+    
+    /**
+     * Test 3: 
+     * TR-AccountCreation-2, TR-AccountCreation-3
+     * Zero balance should return false
+     * Negative Balance should return false
+     * No account exists	
+     */
+     @Test
+     void onAccountCreationWithInitialBalanceZeroOrNegativeReturnFalseAndNoAccountCreated(){
+         Assertions.assertFalse(bank.createAccount("123",0));
+         Assertions.assertFalse(bank.createAccount("321", -5));
+         Assertions.assertEquals(-1, bank.getBalance("123"));
+         Assertions.assertEquals(-1, bank.getBalance("321"));
+     }
 }
