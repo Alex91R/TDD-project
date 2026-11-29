@@ -100,4 +100,44 @@ public class TDD_25464671 {
           Assertions.assertEquals(-2,resNegative);
           Assertions.assertEquals(120, balanceNegative);
       }
+      
+       /**
+      * Test 6:
+      * TR-Withdraw-1
+      * withdraw() method should remove from account amount specified
+      * Returns amount
+      * Balance is increased
+      * 
+      * TR-Withdraw-2
+      * Non-existing account returns -1
+      * 
+      * TR-Withdraw-3
+      * Zero amount returns 0
+      * Balance does not change
+      * 
+      * TR-Withdraw-4
+      * Negative amount returns -2
+      * Balance does not change
+      */
+      @Test
+      void onWithdrawOkReturnsAmountNonExistingAccountReturnsMinusOneZeroAmmountReturnsZeroNegativeAmountReturnsMinusTwo(){
+          bank.createAccount("123", 100);
+          double res = bank.withdraw("123", 20);
+          double balance = bank.getBalance("123");
+          Assertions.assertEquals(20, res);
+          Assertions.assertEquals(80, balance);
+          
+          double resNonExist = bank.withdraw("333", 50);
+          Assertions.assertEquals(-1, resNonExist);
+          
+          double resZero = bank.withdraw("123",0);
+          double balanceZero = bank.getBalance("123");
+          Assertions.assertEquals(0, resZero);
+          Assertions.assertEquals(80, balanceZero);
+          
+          double resNegative = bank.withdraw("123",-10);
+          double balanceNegative = bank.getBalance("123");
+          Assertions.assertEquals(-2,resNegative);
+          Assertions.assertEquals(80, balanceNegative);
+      }
 }
