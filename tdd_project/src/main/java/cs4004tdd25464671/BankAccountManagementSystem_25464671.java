@@ -21,7 +21,21 @@ public class BankAccountManagementSystem_25464671 {
     }
     
     public double deposit(String accountId, double amount){
+        if(accountId == null || !accounts.containsKey(accountId)){
+            return -1;
+        }
+        if(amount == 0){
+            return 0;
+        }
+        if(amount < 0){
+            return -2;
+        }
         
+        double balance = accounts.get(accountId);
+        balance += amount;
+        accounts.put(accountId, balance);
+        
+        return amount;
     }
     
     public double withdraw(String accountId, double amount){
