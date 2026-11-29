@@ -47,4 +47,17 @@ public class TDD_25464671 {
          Assertions.assertEquals(-1, bank.getBalance("123"));
          Assertions.assertEquals(-1, bank.getBalance("321"));
      }
+     
+     /**
+      * Test 4:
+      * TR-AccountCreation-4
+      * Account creation with duplicate accountId returns false
+      * Accout's balance does not change
+      */
+      @Test
+      void onAccountCreationWithDuplicateIdReturnsFalseAndBalandDoesNotChange(){
+          bank.createAccount("111",50);
+          Assertions.assertFalse(bank.createAccount("111", 100));
+          Assertions.assertEquals(100, bank.getBalance("111"));
+      }
 }
