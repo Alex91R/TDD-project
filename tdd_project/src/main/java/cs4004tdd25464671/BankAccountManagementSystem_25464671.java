@@ -10,7 +10,7 @@ public class BankAccountManagementSystem_25464671 {
     }
     
     public boolean createAccount(String accountId, double balance){
-        if(accountId == null || accounts.get(accountId) != null){
+        if(accountId == null || accounts.containsKey(accountId)){
             return false;
         }
         if (balance <= 0){
