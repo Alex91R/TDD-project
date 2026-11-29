@@ -1,15 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: TDD_25464671
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.092 s <<< FAILURE! -- in TDD_25464671
-TDD_25464671.BankAccountManagmentSystem_25464671InitialisedNoAccountsCreatedGetBalanceReturnsMinusOne -- Time elapsed: 0.049 s <<< ERROR!
-java.lang.Error: 
-Unresolved compilation problem: 
-	This method must return a result of type double
-
-	at cs4004tdd25464671.BankAccountManagementSystem_25464671.getBalance(BankAccountManagementSystem_25464671.java:19)
-	at TDD_25464671.BankAccountManagmentSystem_25464671InitialisedNoAccountsCreatedGetBalanceReturnsMinusOne(TDD_25464671.java:21)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in TDD_25464671

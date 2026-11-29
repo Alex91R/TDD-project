@@ -25,5 +25,6 @@ public class BankAccountManagementSystem_25464671 {
         if(accounts.get(accountId) == null){
             return -1.0;
         }
+        return accounts.get(accountId);
     }
 }
