@@ -154,7 +154,7 @@ public class TDD_25464671 {
      * Balance becomes 0
      */
     @Test
-    void onWithdrawalAmountExceedsBalanceRejectAndReturnMinusThreeButEqualAmountAloow(){
+    void onWithdrawalAmountExceedsBalanceRejectAndReturnMinusThreeButEqualAmountAllow(){
         bank.createAccount("123",100);
         double resReject = bank.withdraw("123", 200);
         double balance = bank.getBalance("123");
@@ -167,4 +167,21 @@ public class TDD_25464671 {
         Assertions.assertEquals(100, resOk);
         Assertions.assertEquals(0, balanceOk);
     }
+    
+    /**
+     * Test 8
+     * TR-OverdraftProtection-2 
+     * The balance is never negative
+     * At the current implementation negative balances could not be achived 
+     */
+     @Test
+     void accountBalanceIsNeverNegative(){
+         bank.createAccount("123",100);
+         bank.withdraw("123",101);
+         double balance = bank.getBalance("123");
+         Assertions.assertTrue(balance >= 0);
+         bank.deposit("123",-101);
+         balance = bank.getBalance("123");
+         Assertions.assertTrue(balance >= 0);         
+     }
 } 
