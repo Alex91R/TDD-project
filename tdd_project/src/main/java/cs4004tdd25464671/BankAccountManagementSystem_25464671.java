@@ -1,8 +1,13 @@
 package cs4004tdd25464671;
 
+import java.util.HashMap;
+
 public class BankAccountManagementSystem_25464671 {
+    private HashMap<String, Double> accounts;
     
-    public BankAccountManagementSystem_25464671(){}
+    public BankAccountManagementSystem_25464671(){
+        this.accounts = new HashMap<String, Double>(); 
+    }
     
     public boolean createAccount(String accountId, double balance){
         
@@ -17,6 +22,8 @@ public class BankAccountManagementSystem_25464671 {
     }
     
     public double getBalance(String accountId){
-        
+        if(accounts.get(accountId) == null){
+            return -1.0;
+        }
     }
 }
